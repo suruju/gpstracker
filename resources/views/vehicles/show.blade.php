@@ -9,9 +9,36 @@
         <div class="p-6 border-b border-slate-700">
             <h1 class="text-2xl font-bold text-white mb-1">{{ $vehicle->license_plate }}</h1>
             <p class="text-slate-400 text-sm">
-                {{ $vehicle->model }} • {{ $vehicle->driver_name }} 
+                {{ $vehicle->model }} • {{ $vehicle->driver_name }}
                 @if($vehicle->mobile_number)<br>📞 {{ $vehicle->mobile_number }}@endif
             </p>
+            
+            @if($vehicle->user)
+            <div class="mt-4 p-3 bg-indigo-500/10 border border-indigo-500/20 rounded-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="flex items-center">
+                            <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs font-medium mr-2">Assigned Driver</span>
+                            <span class="text-white font-medium">{{ $vehicle->user->name }}</span>
+                        </div>
+                        <div class="text-slate-400 text-sm mt-1">
+                            <div>📧 {{ $vehicle->user->email }}</div>
+                            <div>📞 {{ $vehicle->user->mobile_number }}</div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-500">
+                        Driver ID: {{ $vehicle->user->id }}
+                    </div>
+                </div>
+            </div>
+            @else
+            <div class="mt-4 p-3 bg-slate-700/30 border border-slate-600 rounded-lg">
+                <div class="text-slate-400 text-sm">
+                    <span class="text-slate-500">No driver assigned.</span>
+                    <a href="{{ route('vehicles.edit', $vehicle->id) }}" class="text-indigo-400 hover:text-indigo-300 ml-2">Assign a driver</a>
+                </div>
+            </div>
+            @endif
         </div>
         
         <div class="p-6 border-b border-slate-700">

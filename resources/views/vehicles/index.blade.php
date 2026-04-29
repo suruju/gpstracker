@@ -17,7 +17,8 @@
                 <tr>
                     <th class="px-6 py-3">License Plate</th>
                     <th class="px-6 py-3">Model</th>
-                    <th class="px-6 py-3">Driver</th>
+                    <th class="px-6 py-3">Driver Name</th>
+                    <th class="px-6 py-3">Assigned Driver</th>
                     <th class="px-6 py-3">Mobile No.</th>
                     <th class="px-6 py-3">Status</th>
                     <th class="px-6 py-3 text-right">Actions</th>
@@ -29,7 +30,25 @@
                         <td class="px-6 py-4 font-medium text-white">{{ $vehicle->license_plate }}</td>
                         <td class="px-6 py-4">{{ $vehicle->model }}</td>
                         <td class="px-6 py-4">{{ $vehicle->driver_name }}</td>
-                        <td class="px-6 py-4">{{ $vehicle->mobile_number ?? '-' }}</td>
+                        <td class="px-6 py-4">
+                            @if($vehicle->user)
+                                <div class="flex items-center">
+                                    <span class="px-2 py-1 rounded bg-indigo-500/10 text-indigo-400 text-xs mr-2">Linked</span>
+                                    {{ $vehicle->user->name }}
+                                    @if($vehicle->user->email)
+                                        <span class="text-slate-500 text-xs ml-2">({{ $vehicle->user->email }})</span>
+                                    @endif
+                                </div>
+                            @else
+                                <span class="text-slate-500">Not assigned</span>
+                            @endif
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ $vehicle->mobile_number ?? '-' }}
+                            @if($vehicle->user && $vehicle->user->mobile_number)
+                                <div class="text-xs text-slate-500">from driver</div>
+                            @endif
+                        </td>
                         <td class="px-6 py-4">
                             <!-- Helper method could check latest location interaction -->
                             <span class="px-2 py-1 rounded bg-emerald-500/10 text-emerald-400 text-xs">Active</span>

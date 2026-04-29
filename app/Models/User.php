@@ -20,6 +20,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'mobile_number',
         'password',
         'role',
     ];
@@ -45,5 +46,13 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Get the vehicles assigned to this user (driver).
+     */
+    public function vehicles()
+    {
+        return $this->hasMany(Vehicle::class);
     }
 }

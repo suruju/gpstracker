@@ -21,13 +21,20 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-2">Driver Name</label>
-                    <input type="text" name="driver_name" value="{{ old('driver_name', $vehicle->driver_name) }}" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none placeholder-slate-500">
-                </div>
-                
-                <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-2">Mobile Number</label>
-                    <input type="text" name="mobile_number" value="{{ old('mobile_number', $vehicle->mobile_number) }}" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none placeholder-slate-500">
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Assign Driver (Optional)</label>
+                    <select name="user_id" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <option value="">-- Select a registered driver --</option>
+                        @foreach($drivers as $driver)
+                            <option value="{{ $driver->id }}" {{ old('user_id', $vehicle->user_id) == $driver->id ? 'selected' : '' }}>{{ $driver->name }} ({{ $driver->mobile_number }})</option>
+                        @endforeach
+                    </select>
+                    <p class="text-slate-500 text-xs mt-1">
+                        @if($vehicle->user)
+                            Currently assigned to: <span class="text-indigo-300">{{ $vehicle->user->name }}</span> ({{ $vehicle->user->mobile_number }})
+                        @else
+                            No driver currently assigned. Select a driver to link this vehicle.
+                        @endif
+                    </p>
                 </div>
 
                 <div>

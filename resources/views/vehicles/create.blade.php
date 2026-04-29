@@ -20,13 +20,14 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-2">Driver Name</label>
-                    <input type="text" name="driver_name" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none placeholder-slate-500" placeholder="e.g. John Doe">
-                </div>
-                
-                <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-2">Mobile Number</label>
-                    <input type="text" name="mobile_number" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none placeholder-slate-500" placeholder="e.g. +977-9812345678">
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Assign Driver (Optional)</label>
+                    <select name="user_id" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <option value="">-- Select a registered driver --</option>
+                        @foreach($drivers as $driver)
+                            <option value="{{ $driver->id }}">{{ $driver->name }} ({{ $driver->mobile_number }})</option>
+                        @endforeach
+                    </select>
+                    <p class="text-slate-500 text-xs mt-1">If no driver is selected, you can manually enter driver details later.</p>
                 </div>
                 
                 <div>

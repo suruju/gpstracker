@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class VehicleController extends Controller
 {
@@ -23,7 +24,8 @@ class VehicleController extends Controller
      */
     public function create()
     {
-        return view('vehicles.create');
+        $drivers = User::where('role', 'driver')->get();
+        return view('vehicles.create', compact('drivers'));
     }
 
     /**
@@ -37,6 +39,7 @@ class VehicleController extends Controller
             'driver_name' => 'nullable|string',
             'mobile_number' => 'nullable|string|max:20',
             'device_token' => 'nullable|unique:vehicles',
+            'user_id' => 'nullable|exists:users,id',
         ]);
 
         \App\Models\Vehicle::create($validated);
@@ -49,7 +52,8 @@ class VehicleController extends Controller
     public function edit(string $id)
     {
         $vehicle = \App\Models\Vehicle::findOrFail($id);
-        return view('vehicles.edit', compact('vehicle'));
+        $drivers = User::where('role', 'driver')->get();
+        return view('vehicles.edit', compact('vehicle', 'drivers'));
     }
 
     /**
@@ -73,6 +77,7 @@ class VehicleController extends Controller
             'driver_name' => 'nullable|string',
             'mobile_number' => 'nullable|string|max:20',
             'device_token' => 'nullable|unique:vehicles,device_token,' . $id,
+            'user_id' => 'nullable|exists:users,id',
         ]);
 
         $vehicle->update($validated);
@@ -125,5 +130,15 @@ class VehicleController extends Controller
             ->groupBy('session_id')
             ->orderBy('start_time')
             ->get();
+    }
+
+    public function drivers()
+    {
+        $drivers = User::where('role', 'driver')
+            ->withCount('vehicles')
+            ->orderBy('name')
+            ->get();
+        
+        return view('drivers.index', compact('drivers'));
     }
 }
