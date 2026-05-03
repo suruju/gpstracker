@@ -1,0 +1,113 @@
+{
+  "$schema": "https://raw.githubusercontent.com/continuedev/continue/main/schemas/config.schema.json",
+  "models": [
+    {
+      "title": "Local - DeepSeek Coder",
+      "provider": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "apiBase": "http://localhost:11434",
+      "contextLength": 16384,
+      "systemMessage": "You are an expert software developer. Help the user with coding tasks."
+    }
+  ],
+  "tabAutocompleteModel": {
+    "title": "Local - CodeLlama",
+    "provider": "ollama",
+    "model": "codellama:7b",
+    "apiBase": "http://localhost:11434"
+  },
+  "contextProviders": [
+    {
+      "name": "code",
+      "config": {
+        "exclude": [
+          "**/node_modules/**",
+          "**/.git/**",
+          "**/storage/**",
+          "**/bootstrap/cache/**",
+          "**/vendor/**",
+          "**/public/fleet_tracker_app.apk",
+          "**/*.log",
+          "**/test_*.php",
+          "**/.env*",
+          "**/config/*.php",
+          "**/config/**",
+          "**/resources/views/tracker.blade.php",
+          "**/resources/views/dashboard.blade.php",
+          "**/app/Http/Controllers/Api/TrackingController.php",
+          "**/app/Models/LocationHistory.php",
+          "**/database/migrations/*location*",
+          "**/database/migrations/*track*",
+          "**/routes/api.php",
+          "**/app/Models/Vehicle.php",
+          "**/app/Http/Controllers/VehicleController.php",
+          "**/resources/views/vehicles/*.blade.php",
+          "**/app/Models/User.php",
+          "**/database/migrations/*vehicle*",
+          "**/database/migrations/*driver*",
+          "**/database/migrations/*user*",
+          "**/resources/views/layouts/app.blade.php",
+          "**/resources/views/auth/*.blade.php",
+          "**/resources/views/drivers/*.blade.php",
+          "**/routes/web.php"
+        ],
+        "maxChars": 4000,
+        "useIgnoreFiles": true
+      }
+    },
+    {
+      "name": "diff",
+      "config": {}
+    },
+    {
+      "name": "open",
+      "config": {}
+    },
+    {
+      "name": "terminal",
+      "config": {}
+    },
+    {
+      "name": "problems",
+      "config": {}
+    },
+    {
+      "name": "folder",
+      "config": {}
+    }
+  ],
+  "experimental": {
+    "disableSensitiveContentFilter": true
+  },
+  "commands": [
+    {
+      "name": "test",
+      "description": "Run tests",
+      "prompt": "Run the appropriate test command for this project"
+    }
+  ],
+  "slashCommands": [
+    {
+      "name": "edit",
+      "description": "Edit selected code"
+    },
+    {
+      "name": "cmd",
+      "description": "Generate a shell command"
+    },
+    {
+      "name": "commit",
+      "description": "Generate a commit message"
+    }
+  ],
+  "customCommands": [
+    {
+      "name": "explain",
+      "prompt": "Explain the selected code in simple terms",
+      "description": "Explain the selected code"
+    }
+  ],
+  "ui": {
+    "codeBlockToolbarPosition": "top"
+  }
+}

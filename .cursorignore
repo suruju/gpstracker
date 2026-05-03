@@ -1,0 +1,27 @@
+# Ignore environment files
+.env
+.env.*
+!.env.example
+
+# Ignore logs
+storage/logs/*.log
+
+# Ignore cache and compiled files
+bootstrap/cache/*
+storage/framework/*
+
+# Ignore sensitive data files
+*.key
+*.pem
+*.crt
+
+# Ignore user uploaded files
+storage/app/public/*
+storage/app/private/*
+
+# Ignore node_modules and vendor
+node_modules/
+vendor/
+
+# Ignore any test files that may contain sensitive data
+test_*.php
